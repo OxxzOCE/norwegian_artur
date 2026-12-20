@@ -1,0 +1,8 @@
+Views.pronuncia=()=>{
+  const {alpha,combos,practice}=Data.pron;
+  $("#app").innerHTML=`<h2>Pronúncia</h2><p class="note" id="voiceNote">${Tale.note()}</p>
+  <details class="card legend"><summary>Como ler a pronúncia aproximada</summary><ul><li><b>MAIÚSCULAS</b>: a sílaba mais forte (SPI-se).</li><li><b>ü</b>: o som do <i>u</i> norueguês; diga “i” com os lábios arredondados.</li><li><b>ö</b>: o som do <i>ø</i>; entre “ê” e “ô”, com os lábios arredondados.</li><li><b>y</b>: “i” curto, como em <i>iogurte</i> (<i>yêi</i> = jeg).</li><li><b>ç</b>: o som suave de <i>kj</i>, parecido com o “ch” alemão de <i>ich</i>.</li><li><b>sh</b>: “ch” de <i>chá</i>. <b>aa</b>: vogal longa. <b>o</b> e <b>ô</b>: som arredondado do <i>å</i>.</li><li><b>Nas histórias</b>: a pronúncia vem separada por hifens, com acentos à portuguesa (ê e ô fechados, é e ó abertos).</li></ul><p class="note">São aproximações para quem fala português. Confie no áudio e, se puder, confirme com falantes nativos.</p></details>
+  <h3>O alfabeto</h3><ul class="letters">${alpha.map(([l,n,ex,tip])=>`<li class="card"><b>${esc(l)}</b><small>${esc(n)}</small><div>${esc(ex)} ${ex.startsWith("(")?"":spk(ex)}</div><p>${esc(tip)}</p></li>`).join("")}</ul>
+  <h3 class="gap">Sons e combinações de letras</h3><ul class="words">${combos.map(([k,ex,tip])=>`<li class="w"><div><span class="no">${esc(k)}</span><span class="pt">${esc(ex)}</span><small>${esc(tip)}</small></div><div class="acts">${spk(ex.split(" · ")[0])}</div></li>`).join("")}</ul>
+  <h3 class="gap">Fale em voz alta</h3><ul class="words">${practice.map(t=>`<li class="w"><span class="no">${esc(t)}</span><div class="acts">${spk(t)}${spk(t,1)}</div></li>`).join("")}</ul>`;
+};
