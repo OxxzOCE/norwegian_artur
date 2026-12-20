@@ -2,7 +2,7 @@
 
 Espaço para aprender norueguês (bokmål) do zero em direção ao B2, com lições, histórias da mitologia e dos contos populares, exercícios, cartões de revisão e ferramentas. A interface é em português; só o conteúdo de estudo é em norueguês, sempre com tradução.
 
-Feito com carinho por Artur.
+Feito com carinho de um fã da língua norueguesa para outros que amam esse idioma e essa cultura. 💚
 
 ## O que tem
 
